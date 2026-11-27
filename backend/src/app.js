@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
+const allowedOrigins = require("./config/allowedOrigins");
 const connectDB = require("./config/db");
 const { protect } = require("./middleware/auth");
 const authorize = require("./middleware/authorize");
@@ -16,11 +17,6 @@ const app = express();
 
 // CORS configuration
 
-
-const allowedOrigins = [
-  "http://localhost:5173",
-  "https://shield-final-frontend.vercel.app",
-];
 
 const corsOptions = {
   origin: (origin, callback) => {

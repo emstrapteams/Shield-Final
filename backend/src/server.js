@@ -6,6 +6,7 @@ const connectDB = require("./config/db");
 const { protect } = require("./middleware/auth");
 const http = require("http");
 const { initializeSocket } = require("./config/socket");
+const allowedOrigins = require("./config/allowedOrigins");
 
 const app = express();
 const httpServer = http.createServer(app);
@@ -45,7 +46,7 @@ const superAdminCompanyViewRoutes = require("../intern-modules/routes/superAdmin
 
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
+    origin: allowedOrigins,
     credentials: true
   })
 );
